@@ -1,0 +1,52 @@
+/* Studio assistant. The editing workspace stays visible behind the drawer. */
+#askStudio{gap:7px;font-size:.94rem;padding:0 13px;height:39px;color:#ffbf86;background:#37291e;border-color:#69462b;border-radius:22px}
+#askStudio:hover{background:#4a3321;border-color:#c17a3b}
+#askStudio svg{width:19px;height:19px}
+#studioChat{--pad:22px;position:fixed;inset:0 auto 0 0;margin:auto 18px;padding:0;width:min(425px,calc(100% - 36px));height:min(745px,calc(100dvh - 36px));max-height:100dvh;max-width:none;background:#191a1f;color:var(--ink);border:1px solid #37383e;border-radius:22px;box-shadow:0 18px 80px #0008;overflow:hidden}
+#studioChat[open]{display:flex;flex-direction:column}
+#studioChat::backdrop{background:#07080b7a;backdrop-filter:none}
+.chat-top{padding:18px var(--pad);border-bottom:1px solid var(--line);gap:12px;background:#1d1e23}
+.chat-top h2{font-size:1.06rem;line-height:1.6}
+#chatMode{color:#b3b4bc;font-size:.82rem;gap:5px}
+#chatMode svg{width:13px;height:13px}
+.chat-logo,.chat-art{display:grid;place-items:center;color:var(--gold)}
+.chat-logo{width:43px;height:43px;border-radius:14px;background:#3a2c23;border:1px solid #59402d}
+.chat-logo svg{width:26px;height:26px}
+#newChat{margin-inline-start:auto}
+.chat-top .plain{width:36px;height:38px}
+.chat-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--pad);scrollbar-width:thin;scrollbar-color:#52535d transparent}
+#chatWelcome{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:26px 0;text-align:center}
+.chat-art{border-radius:24px;margin:0 auto 18px;width:66px;height:66px;background:linear-gradient(140deg,#51351f,#28211f);box-shadow:inset 0 0 0 1px #80523399,0 8px 38px #ec822711}
+.chat-art svg{width:36px;height:36px;stroke-width:1.6}
+#chatWelcome h3{font-size:1.32rem;margin:0 0 4px;line-height:1.55}
+#chatWelcome p{font-size:1rem;color:var(--sub)}
+#chatIdeas{margin-top:23px;display:grid;gap:9px}
+#chatIdeas button{padding:11px 15px;font-size:.96rem;gap:12px;text-align:start;height:auto;min-height:50px;white-space:normal;justify-content:start;border-radius:13px;border-color:#393a41;background:#23242a}
+#chatIdeas button:hover{background:#2d2b2b;border-color:#7d5430}
+#chatIdeas svg,.chat-commands svg{color:var(--gold)}
+#chatLog:not(:empty){padding:22px 0 10px;display:flex;flex-direction:column;gap:19px}
+.chat-user,.chat-answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.85}
+.chat-user{align-self:flex-end;max-width:88%;border:1px solid #3f4048;padding:9px 14px;background:#2c2e36;border-radius:16px 16px 16px 4px}
+.chat-answer{display:flex;flex-direction:column;align-items:stretch}
+.chat-from{display:flex;gap:6px;align-items:center;color:var(--gold);font-size:.86rem;font-weight:650;margin-bottom:4px}
+.chat-from svg{width:17px;height:17px}
+.chat-style{padding:13px 15px;background:#121316;border:1px solid #33343a;color:#e5e6eb;border-radius:12px;line-height:1.6;margin-top:10px;font-size:.94rem;white-space:pre-line}
+.chat-commands{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chat-commands button{font-size:.91rem;min-height:39px;height:auto;white-space:normal;text-align:start;padding:8px 12px;gap:7px}
+.chat-commands button:first-child{background:#392a1f;color:#ffbf86;border-color:#754a26}
+.chat-commands button:hover{border-color:var(--gold)}
+.chat-commands svg{width:17px;height:17px}
+.chat-bottom{padding:13px var(--pad) 17px;background:#191a1f}
+#chatForm{border:1px solid #45464e;border-radius:15px;background:#121317;padding:8px;display:flex;align-items:flex-end;gap:5px}
+#chatForm:focus-within{border-color:#c6854b}
+#chatInput{background:none;flex:1;min-height:42px;max-height:120px;resize:none;overflow-y:auto;border:0;margin:0;padding:8px;outline:none;line-height:1.65;font-size:1rem}
+#chatInput::placeholder{color:#aaabb6}
+#chatSend{height:40px;font-size:.94rem;padding:0 15px;border-radius:10px}
+#chatNote{font-size:.78rem;color:var(--sub);line-height:1.55;text-align:center;margin:10px auto 0}
+@media(max-width:1090px){.navend #projects span{display:none}.navend{gap:6px}.navend b{display:none}}
+@media(min-width:761px) and (max-width:915px){#askStudio span{display:none}#askStudio{padding:0;width:37px;height:37px}.navend{gap:2px}.brand{font-size:1.08rem;gap:6px}.brand svg{width:32px}nav{gap:4px}nav button{gap:5px;padding:0 4px;font-size:.9rem}}
+@media(max-width:500px){#studioChat{--pad:16px;inset:0;margin:0;width:100%;height:100dvh;border:none;border-radius:0}.chat-top{padding-top:max(env(safe-area-inset-top),14px);padding-bottom:14px}.chat-bottom{padding-bottom:max(env(safe-area-inset-bottom),13px)}#askStudio{height:36px;padding:0 10px;font-size:.88rem}.navend{gap:3px}.navend #projects{padding:0 5px}.chat-top{gap:8px}}
+@media(max-width:380px){#askStudio span{display:none}#askStudio{width:36px;padding:0}.brand{font-size:1rem;gap:6px}.brand svg{width:29px}}
+@media(max-height:490px){#studioChat{inset:0;margin:0;height:100dvh;border-radius:0}.chat-top{padding-block:7px}.chat-bottom{padding-block:6px}.chat-bottom:not(:has(.chat-online)) #chatNote{display:none}.chat-art{display:none}#chatWelcome{padding:15px 0}}
+.chat-online{display:flex;gap:9px;align-items:center;margin-block-end:8px;min-height:32px;font-size:.92rem;cursor:pointer;color:#dadbe4}.chat-online:has(:checked){color:var(--gold)}
+.chat-online input[type=checkbox]{appearance:auto;accent-color:var(--gold);margin:0;width:18px;height:18px;flex:none;cursor:pointer}

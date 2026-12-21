@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121316"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>استوديو عبدالحكيم | Commonsense4all</title>
+<meta name="description" content="قصّ التسجيلات وصدّر MP3 وWAV، جهّز وصف أغنيتك لـ Suno، واصنع فيديو بصورة ثابتة. يعمل المحرّر على جهازك."><link rel="icon" href="mark.svg"><link rel="apple-touch-icon" href="mark.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assistant.css"></head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"></svg>
+<div class="home-strip"><div class="wrap"><a href="../" aria-label="العودة إلى معرض أعمال Commonsense4all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></svg>معرض الأعمال <bdi>Commonsense4all</bdi></a></div></div>
+<header><div class="wrap top">
+ <div class="brand"><svg viewBox="0 0 42 40" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"><path d="M3 17v6M9 11v18M15 4v32M21 13v14M27 7v26M33 14v12M39 18v4"/></svg>استوديو عبدالحكيم</div>
+ <nav><button data-tab="editor" class="current" aria-current="page"><i data-i="AudioLines"></i>محرّر الصوت</button><button data-tab="suno"><i data-i="Sparkles"></i>تجهيز Suno</button><button data-tab="video"><i data-i="Clapperboard"></i>صناعة الفيديو</button></nav>
+ <div class="navend flex"><button id="askStudio" aria-label="اسأل المساعد" aria-haspopup="dialog" aria-controls="studioChat"><i data-i="MessageCircle"></i><span>المساعد</span></button><button id="projects" class="quiet"><i data-i="FolderOpen"></i><span>مشاريعي</span></button><b></b><button id="help" class="plain" title="دليل الاستوديو"><i data-i="CircleHelp"></i></button></div>
+</div></header>
+<main class="wrap">
+<section class="heading">
+ <div class="track">
+  <div class="flex name"><h1 id="name" dir="auto">تقاسيم المساء</h1><button id="rename" class="plain" title="تعديل الاسم"><i data-i="Pencil"></i></button><span id="demo">مثال تجريبي</span></div>
+  <div class="flex meta"><i data-i="FileMusic"></i><span id="format" dir="ltr">MP3</span><u></u><span id="rate" dir="ltr">44.1 kHz</span><u></u><span id="channel">ستيريو</span><u></u><span id="full" dir="ltr">01:00</span></div>
+ </div>
+ <div class="actions flex">
+  <button id="import"><i data-i="Upload"></i>استيراد صوت</button>
+  <button id="save" title="حفظ المشروع على الجهاز"><i data-i="Save"></i></button>
+  <button id="export" class="primary"><i data-i="Download"></i>تصدير الصوت</button>
+ </div>
+</section>
+<input id="audioFile" type="file" accept="audio/*,video/mp4,.m4a,.flac,.wav,.mp3,.aac" hidden>
+<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="editor" class="tab grid">
+ <div class="maincol">
+  <section class="panel wavepanel">
+    <div class="paneltitle"><h2><i data-i="AudioWaveform"></i>الموجة الصوتية</h2>
+      <div class="tools flex" dir="ltr">
+        <button class="plain" id="out" title="تصغير الموجة"><i data-i="ZoomOut"></i></button>
+        <button class="plain digits" id="zoom" title="إظهار التسجيل كاملًا">1×</button>
+        <button class="plain" id="in" title="تكبير الموجة"><i data-i="ZoomIn"></i></button>
+        <b></b><button class="plain" id="undo" title="تراجع"><i data-i="Undo2"></i></button><button class="plain" id="redo" title="إعادة"><i data-i="Redo2"></i></button>
+      </div>
+    </div>
+    <div id="scroller" dir="ltr"><div id="stage"><canvas id="wave" aria-label="انقر للاستماع من نقطة أو اسحب لتحديد المقطع"></canvas>
+     <div id="needle"></div><div id="startHandle" class="handle" role="slider" tabindex="0" aria-label="بداية التحديد" aria-valuemin="0"><span></span></div>
+     <div id="endHandle" class="handle end" role="slider" tabindex="0" aria-label="نهاية التحديد" aria-valuemin="0"><span></span></div></div></div>
+    <div class="transport" dir="ltr">
+      <div class="timer"><span id="clock">00:00.0</span><small> / </small><span id="total">01:00</span></div>
+      <div class="buttons flex">
+       <button class="plain" id="first" title="بداية التحديد"><i data-i="SkipBack"></i></button>
+       <button class="plain jump" id="back" title="رجوع 5 ثوانٍ"><i data-i="RotateCcw"></i><span>5</span></button>
+       <button id="play" title="تشغيل التحديد"><i data-i="Play"></i></button>
+       <button class="plain jump" id="next" title="تقديم 5 ثوانٍ"><i data-i="RotateCw"></i><span>5</span></button>
+       <button class="plain" id="loop" aria-pressed="false" title="تكرار التحديد"><i data-i="Repeat"></i></button>
+      </div>
+      <div class="monitor flex"><button class="plain" id="mute" title="كتم صوت المعاينة"><i data-i="Volume2"></i></button><input type="range" id="monitor" value="85" min="0" max="100" aria-label="مستوى صوت المعاينة"></div>
+    </div>
+  </section>
+  <div class="edits">
+   <section class="panel cut">
+    <div class="paneltitle"><h2><i data-i="Scissors"></i>تحديد المقطع</h2><button class="textbtn" id="all">تحديد الكل</button></div>
+    <div class="times" dir="ltr">
+      <label dir="rtl">البداية<input id="start" aria-label="وقت البداية" dir="ltr" autocomplete="off" value="00:00.0"></label>
+      <span></span>
+      <label dir="rtl">النهاية<input id="end" aria-label="وقت النهاية" dir="ltr" autocomplete="off" value="01:00.0"></label>
+    </div>
+    <div class="shortcuts flex"><button data-first="34">أول ٣٤ ثانية</button><button data-first="57">أول ٥٧ ثانية</button><button id="from">من المؤشر</button></div>
+    <div class="selection flex"><i data-i="Clock3"></i>المدة بعد التعديل<strong dir="ltr" id="length">01:00.0</strong></div>
+   </section>
+   <section class="panel mixer">
+    <div class="paneltitle"><h2><i data-i="SlidersHorizontal"></i>ضبط الصوت</h2><button class="plain" id="reset" title="إعادة ضبط الصوت"><i data-i="RotateCcw"></i></button></div>
+    <div id="sliders"></div>
+   </section>
+  </div>
+ </div>
+ <aside class="panel album">
+   <div class="art"><img id="cover" src="oud.jpg" alt="غلاف التسجيل"><button id="artButton" title="اختيار صورة الغلاف"><i data-i="ImagePlus"></i>تغيير الغلاف</button></div>
+   <div class="stats">
+    <div class="paneltitle"><h2><i data-i="ChartNoAxesColumn"></i>تحليل الصوت</h2><button id="analysisHelp" class="plain" title="كيف نحلل الصوت؟"><i data-i="Info"></i></button></div>
+    <div class="stat"><span><i data-i="Gauge"></i>الإيقاع</span><strong id="bpm" dir="ltr">…</strong></div>
+    <div class="stat"><span><i data-i="Music2"></i>السلم التقريبي</span><strong id="key" dir="ltr">…</strong></div>
+    <div class="stat"><span><i data-i="AudioLines"></i>أعلى مستوى</span><strong id="peak" dir="ltr">…</strong></div>
+    <div id="meter" dir="ltr"><div></div></div>
+    <div class="caption" dir="ltr"><span>−48</span><span>−24</span><span>−12</span><span>−6</span><span>0 dB</span></div>
+    <button id="compare" class="wide"><i data-i="Headphones"></i>مقارنة مع الأصل</button>
+   </div>
+ </aside>
+</div>
+<section class="tab lower" id="suno" hidden>
+ <div class="panel form">
+  <h2><i data-i="Music2"></i>توزيع الأغنية</h2>
+  <div class="pickers">
+   <label>طابع الأداء<select id="style"><option value="Intimate Saudi Khaleeji live oud session">جلسة خليجية</option><option value="Traditional Saudi shaabi music with a warm vintage sound">شعبي سعودي</option><option value="Expressive slow free-time Arabic mawwal intro, followed by a Khaleeji verse">موّال ثم غناء خليجي</option><option value="Solo Arabian oud taqsim, free meter with space and expressive slides">تقاسيم عود حرّة</option></select></label>
+   <label>الصوت<select id="voice"><option value="Warm male vocal">رجالي دافئ</option><option value="Powerful, expressive female vocal">نسائي قوي</option><option value="Soft female vocal">نسائي هادئ</option><option value="Instrumental only, no vocals">موسيقى فقط</option></select></label>
+  </div>
+  <div class="label">الآلات</div><div id="instruments" class="flex"></div>
+  <div class="pickers"><label>السرعة المقترحة (BPM)<input id="tempo" type="number" min="30" max="260" placeholder="حرّة"></label><label>الإيقاع<select id="rhythm"><option value="">حسب الأداء</option><option>6/8</option><option>4/4</option><option>3/4</option><option>2/4</option></select></label></div>
+  <label>كلماتك<textarea id="lyrics" dir="auto" rows="6" placeholder="اكتب كل شطر في سطر. جرّب التشكيل على الكلمات التي تحتاج توضيحًا."></textarea></label>
+ </div>
+ <div class="panel form">
+  <div class="paneltitle"><h2><i data-i="Sparkles"></i>وصف جاهز لـ Suno</h2><button id="copyStyle" class="textbtn"><i data-i="Copy"></i>نسخ الوصف</button></div>
+  <textarea id="prompt" dir="ltr" rows="7" readonly></textarea>
+  <div class="flex formbuttons"><button id="copyLyrics"><i data-i="Copy"></i>نسخ الكلمات</button><a class="button primary" href="https://suno.com/create" target="_blank" rel="noopener noreferrer">فتح Suno<i data-i="ExternalLink"></i></a></div>
+  <p>اختر Custom في Suno والصق الوصف في Styles والكلمات في Lyrics. إذا تبغى تستخدم التحديد كمرجع، صدّره وارفعه بنفسك. لا يُرسل الاستوديو أي تسجيل تلقائيًا.</p>
+  <hr>
+  <h2><i data-i="Bot"></i>GitHub Copilot على الماك</h2>
+  <p>نزّل مجلد الربط، ثم افتحه في VS Code لربط Copilot بحساب Suno. يتضمن تعليمات المشروع ومثالًا لطلب التحليل.</p>
+  <div class="flex formbuttons"><a href="Studio-Copilot.zip" download class="button"><i data-i="Download"></i>ملف الربط</a><button id="copilot" class="textbtn">خطوات الربط</button><button id="copyRequest" class="textbtn">نسخ طلب التحليل</button></div>
+ </div>
+</section>
+<section class="tab lower" id="video" hidden>
+ <div class="panel form">
+  <div class="paneltitle"><h2><i data-i="Clapperboard"></i>معاينة الفيديو</h2><button class="textbtn" id="picture"><i data-i="ImagePlus"></i>تغيير الصورة</button></div>
+  <canvas id="poster" width="1920" height="1080"></canvas>
+  <div class="flex formbuttons"><button id="listen"><i data-i="Play"></i>سماع المقطع</button><span class="digits" id="videoLength"></span></div>
+ </div>
+ <div class="panel form"><h2><i data-i="Settings2"></i>إعدادات الفيديو</h2>
+  <label>المقاس<select id="size"><option value="1920x1080">يوتيوب أفقي · 1920 × 1080</option><option value="1080x1920">فيديو عمودي · 1080 × 1920</option><option value="1080x1080">مربّع · 1080 × 1080</option></select></label>
+  <label>عرض الصورة<select id="fit"><option value="blur">الصورة كاملة وخلفية ضبابية</option><option value="fill">ملء الشاشة مع قصّ الأطراف</option><option value="contain">الصورة كاملة وخلفية سوداء</option></select></label>
+  <label>عنوان اختياري<input id="caption" maxlength="90" placeholder="اتركه فارغًا لفيديو بلا كتابة"></label>
+  <p>يستخدم الفيديو الصورة الثابتة والمقطع المحدّد بإعدادات الصوت الحالية. تتوفر صيغة MP4 عند دعم المتصفح لها.</p>
+  <button class="primary wide" id="makeVideo"><i data-i="Download"></i>تصدير الفيديو</button>
+ </div>
+</section>
+<footer><span class="flex"><i data-i="LockKeyhole"></i>معالجة محلية على جهازك</span><span id="status" role="status"></span><div class="flex"><a id="macDownload" href="Abdulhakim-Studio-Mac.zip" download>نسخة الماك</a><button id="guide" class="textbtn">دليل الاستخدام</button></div></footer>
+</main>
+<dialog id="studioChat" aria-labelledby="chatTitle">
+  <div class="chat-top flex">
+    <span class="chat-logo"><i data-i="AudioLines"></i></span>
+    <div><h2 id="chatTitle">مساعد الاستوديو</h2><div id="chatMode" class="flex"><i data-i="LockKeyhole"></i>يعمل على جهازك</div></div>
+    <button id="newChat" class="plain" title="محادثة جديدة"><i data-i="NotebookPen"></i></button>
+    <button id="closeChat" class="plain" title="إغلاق المساعد"><i data-i="X"></i></button>
+  </div>
+  <div class="chat-scroll" id="chatScroll">
+    <div id="chatWelcome">
+      <div class="chat-art" aria-hidden="true"><i data-i="AudioWaveform"></i></div>
+      <h3>وش ودّك تسوي بالتسجيل؟</h3>
+      <p>اكتب طلبك، أو اختر فكرة نبدأ فيها.</p>
+      <div id="chatIdeas"></div>
+    </div>
+    <div id="chatLog" role="log" aria-label="رسائل المساعد" aria-live="polite" aria-relevant="additions"></div>
+  </div>
+  <div class="chat-bottom">
+    <form id="chatForm">
+      <textarea id="chatInput" dir="auto" rows="1" maxlength="700" required autocomplete="off" aria-label="اكتب سؤالك لمساعد الاستوديو" placeholder="اسأل عن التسجيل أو اكتب طلبك…" enterkeyhint="send"></textarea>
+      <button type="submit" id="chatSend" class="primary" aria-label="إرسال السؤال" disabled>إرسال</button>
+    </form>
+    <p id="chatNote">تظل رسائلك هنا حتى تمسح المحادثة أو تعيد تحميل الصفحة.</p>
+  </div>
+</dialog>
+<dialog id="modal"><div class="paneltitle"><h2 id="modalTitle"></h2><button class="plain" id="close" title="إغلاق"><i data-i="X"></i></button></div><div id="contents"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden>أفلت ملف الصوت أو صورة الغلاف هنا</div>
+<script src="icons.js"></script><script src="vendor-media.js"></script><script src="vendor-mp3.js"></script><script src="vendor-aac.js"></script>
+<script src="studio.js"></script><script src="render.js"></script><script src="projects.js"></script><script src="guide.js"></script><script src="intent.js"></script><script src="advice.js"></script><script src="assistant.js" data-app-id="63KMGZTA4B" data-index-name="studio_guide_ar" data-search-key="b95a7d5ef20865195ad6fce7f43e0b96"></script></body></html>
