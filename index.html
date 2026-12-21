@@ -137,6 +137,77 @@
         text-align: center;
         font-size: 0.85rem;
       }
+
+      .studio {
+        display: block;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border: 1px solid #755336;
+        border-radius: 1rem;
+        padding: 1.35rem;
+        margin-bottom: 1rem;
+        background: #1a191c;
+        color: #fff;
+        transition: border-color .2s, transform .2s;
+      }
+
+      .studio::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(17, 18, 22, .06), rgba(21, 20, 22, .34) 24%, #19191c 61%),
+          url("./studio/oud.jpg") left 52% / 62% auto no-repeat;
+      }
+
+      .studio:hover, .studio:focus-visible {
+        text-decoration: none;
+        border-color: #ffac61;
+        transform: translateY(-2px);
+      }
+
+      .studio:focus-visible { outline: 3px solid #ffac61; outline-offset: 4px; }
+      .studio h3 {
+        display: flex;
+        gap: .65rem;
+        align-items: center;
+        margin: 0 0 .4rem;
+        font-size: 1.28rem;
+        line-height: 1.45;
+      }
+
+      .studio h3 svg { width: 1.65rem; height: 1.65rem; color: #ffac61; }
+      .studio p { color: #e5e3e0; max-width: 63%; line-height: 1.82; font-size: 1rem; }
+      .studio span {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 1rem;
+        background: #ffad65;
+        color: #291708;
+        padding: .56rem 1.05rem;
+        min-height: 42px;
+        border-radius: .65rem;
+        font-size: .96rem;
+        font-weight: 700;
+      }
+
+      .studio:hover span { background: #ffc08a; }
+      @media (max-width: 510px) {
+        .studio { padding: 1.1rem; }
+        .studio h3 { font-size: 1.12rem; }
+        .studio p { max-width: 79%; }
+        .studio::before {
+          background:
+            linear-gradient(90deg, rgba(17,18,22,.32), rgba(21,20,22,.85) 45%, #19191c 84%),
+            url("./studio/oud.jpg") 13% center / cover no-repeat;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .studio, .project { transition: none; }
+        .studio:hover, .project:hover { transform: none; }
+      }
     </style>
   </head>
   <body>
@@ -164,6 +235,16 @@
 
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">أعمالي</h2>
+        <a class="studio" href="./studio/" aria-labelledby="studio-title studio-open" aria-describedby="studio-details">
+          <h3 id="studio-title">
+            <svg aria-hidden="true" viewBox="0 0 42 40" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+              <path d="M3 17v6M9 11v18M15 4v32M21 13v14M27 7v26M33 14v12M39 18v4"/>
+            </svg>
+            استوديو عبدالحكيم
+          </h3>
+          <p id="studio-details">قصّ تسجيلك، وجهّز وصفًا لـ <bdi>Suno</bdi>، أو ادمج الصوت مع صورة لصناعة فيديو.</p>
+          <span id="studio-open">افتح الاستوديو</span>
+        </a>
         <a
           class="project"
           href="https://github.com/shmlan1000-cpu/glowing-dollop"
